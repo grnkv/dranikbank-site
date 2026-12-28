@@ -1,0 +1,16 @@
+{
+  "name": "DranikBank",
+  "short_name": "DranikBank",
+  "description": "Free multi-currency personal finance tracker in Telegram.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1317",
+  "theme_color": "#0d1317",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

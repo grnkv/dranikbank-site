@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DranikBank | Bot de Telegram gratis para control de gastos y presupuesto</title>
+  <meta name="description" content="Controla tus gastos e ingresos en Telegram con bot y Mini App. 18 monedas, presupuesto compartido, deudas, metas, importación CSV de 1Money y cifrado." />
+  <meta name="keywords" content="bot de telegram para control de gastos gratis, app finanzas personales telegram, presupuesto compartido telegram, control de gastos multimoneda, alternativa gratis a 1money" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d1317" />
+  <link rel="canonical" href="https://dranikbank.bid/es/" />
+  <link rel="alternate" hreflang="en" href="https://dranikbank.bid/" />
+  <link rel="alternate" hreflang="ru" href="https://dranikbank.bid/ru/" />
+  <link rel="alternate" hreflang="es" href="https://dranikbank.bid/es/" />
+  <link rel="alternate" hreflang="be" href="https://dranikbank.bid/be/" />
+  <link rel="alternate" hreflang="uk" href="https://dranikbank.bid/uk/" />
+  <link rel="alternate" hreflang="x-default" href="https://dranikbank.bid/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dranikbank.bid/es/" />
+  <meta property="og:site_name" content="DranikBank" />
+  <meta property="og:title" content="DranikBank | Bot de Telegram gratis para control de gastos y presupuesto" />
+  <meta property="og:description" content="Controla tus gastos e ingresos en Telegram con bot y Mini App. 18 monedas, presupuesto compartido, deudas, metas, importación CSV de 1Money y cifrado." />
+  <meta property="og:image" content="https://dranikbank.bid/og-cover.jpg" />
+  <meta property="og:image:width" content="640" />
+  <meta property="og:image:height" content="360" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DranikBank | Bot de Telegram gratis para control de gastos y presupuesto" />
+  <meta name="twitter:description" content="Controla tus gastos e ingresos en Telegram con bot y Mini App. 18 monedas, presupuesto compartido, deudas, metas, importación CSV de 1Money y cifrado." />
+  <meta name="twitter:image" content="https://dranikbank.bid/og-cover.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DranikBank", "alternateName": "ДранікБанк", "applicationCategory": "FinanceApplication", "operatingSystem": "Telegram, iOS, Android, Web", "inLanguage": "es", "url": "https://dranikbank.bid/es/", "image": "https://dranikbank.bid/og-cover.jpg", "description": "Controla tus gastos e ingresos en Telegram con bot y Mini App. 18 monedas, presupuesto compartido, deudas, metas, importación CSV de 1Money y cifrado.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿DranikBank es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El registro principal, 18 monedas, cuentas, deudas, metas y exportación CSV son gratuitos."}}, {"@type": "Question", "name": "¿Puedo importar datos de 1Money?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Ajustes de la Mini App entra en Importar y exportar y sube tu archivo CSV de 1Money."}}, {"@type": "Question", "name": "¿Sirve para finanzas en pareja?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Crea un enlace de invitación con permisos de edición o solo lectura."}}]}</script>
+  <style>
+  :root {
+    --bg: #0d1317;
+    --card: #131c22;
+    --card-2: #18232b;
+    --border: rgba(255,255,255,0.09);
+    --text: #e6edf3;
+    --muted: #9fb0bc;
+    --accent: #22c55e;
+    --accent-soft: rgba(34,197,94,0.14);
+    --accent-ink: #052e16;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: radial-gradient(900px 420px at 50% -120px, rgba(34,197,94,0.14), transparent 70%), var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #4ade80; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 18px 20px 64px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; padding: 12px 0 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 18px; color: #fff; letter-spacing: -0.02em;
+  }
+  .brand:hover { text-decoration: none; }
+  .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  nav.main-nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+  nav.main-nav a { color: var(--muted); font-weight: 500; }
+  nav.main-nav a:hover { color: #fff; text-decoration: none; }
+  .lang-switch {
+    display: inline-flex; gap: 4px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+  }
+  .lang-switch a {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    padding: 4px 8px; border-radius: 7px; letter-spacing: 0.02em;
+  }
+  .lang-switch a:hover { color: #fff; text-decoration: none; }
+  .lang-switch a.active { background: var(--accent); color: var(--accent-ink); }
+  .hero { padding: 48px 0 28px; text-align: left; }
+  .badge {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: #86efac;
+    border: 1px solid rgba(34,197,94,0.28); font-size: 12px; font-weight: 700;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 5.2vw, 48px); line-height: 1.12;
+    margin: 0 0 16px; color: #fff; letter-spacing: -0.03em; max-width: 820px;
+  }
+  h2 {
+    font-size: clamp(22px, 3vw, 28px); margin: 40px 0 14px;
+    color: #fff; letter-spacing: -0.02em;
+  }
+  h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+  p.lead { font-size: clamp(16px, 2.2vw, 19px); color: #b7c4ce; margin: 0 0 24px; max-width: 720px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 16px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+    transition: transform .12s, opacity .15s;
+  }
+  .btn:hover { text-decoration: none; opacity: 0.93; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .trust-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .demo-box {
+    margin: 28px 0 10px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .demo-title { font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 10px; }
+  .demo-samples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chip {
+    background: var(--card-2); color: #cbd5dc; border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .chip:hover { border-color: rgba(34,197,94,0.45); color: #fff; }
+  .demo-parsed {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px; background: rgba(0,0,0,0.22); border-radius: 12px; padding: 12px 14px;
+    font-size: 13px;
+  }
+  .demo-parsed .lbl { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .demo-parsed .val { font-weight: 700; color: #fff; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 18px;
+  }
+  .card p { margin: 0; font-size: 14px; color: #a8b7c2; }
+  .card a.more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; }
+  .steps { padding-left: 20px; margin: 10px 0 20px; }
+  .steps li { margin-bottom: 10px; color: #cbd5dc; }
+  .crumbs { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  .crumbs a { color: var(--muted); }
+  code {
+    background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px;
+    font-size: 0.9em; color: #86efac; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .faq details {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .faq summary { cursor: pointer; font-weight: 600; color: #fff; list-style-position: outside; }
+  .faq p { margin: 8px 0 0; color: #b7c4ce; font-size: 14px; }
+  .compare-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .compare-table th, .compare-table td {
+    padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left;
+  }
+  .compare-table th { color: #fff; font-weight: 700; background: var(--card); }
+  .compare-table td { color: #b7c4ce; }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px; font-size: 13px; color: var(--muted);
+  }
+  footer h4 { margin: 0 0 10px; font-size: 13px; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer li { margin-bottom: 7px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: #fff; }
+  .copy-line {
+    grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/es/">🪙 DranikBank</a>
+      <div class="header-right">
+        <nav class="main-nav"><a href="/es/importar-1money.html">Importar 1Money</a>
+<a href="/shared-budget.html">Compartido</a>
+<a href="/multicurrency-tracker.html">18 monedas</a>
+<a href="/privacy.html">Privacy</a></nav>
+        <div class="lang-switch" aria-label="Language"><a href="/" class="">EN</a>
+<a href="/ru/" class="">RU</a>
+<a href="/es/" class="active">ES</a>
+<a href="/be/" class="">BE</a>
+<a href="/uk/" class="">UK</a></div>
+      </div>
+    </header>
+    
+    <main>
+      <section class="hero">
+        <div class="badge">Gratis • 18 monedas • Privacidad cifrada</div>
+        <h1>Control de gastos y presupuesto gratis en Telegram</h1>
+        <p class="lead">Escribe 12 eur comida o +1500 usd salario en el chat y gestiona cuentas, deudas, metas e inversiones en la Mini App.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://t.me/dranikbank_bot" target="_blank" rel="noopener">Abrir @dranikbank_bot</a>
+          <a class="btn btn-secondary" href="/es/importar-1money.html">Importar de 1Money</a>
+        </div>
+        <div class="trust-row"><span>✓ Sin conectar bancos</span><span>✓ 5 idiomas sincronizados</span><span>✓ Exportación CSV y JSON</span></div>
+      </section>
+      
+    <section class="demo-box" aria-label="Prueba cómo el bot entiende un mensaje">
+      <div class="demo-title">Prueba cómo el bot entiende un mensaje</div>
+      <div class="demo-samples"><button type="button" class="chip" data-t="Gasto" data-a="12" data-c="🍔 Comida" data-u="EUR">12 eur comida</button><button type="button" class="chip" data-t="Gasto" data-a="150,000" data-c="🍔 Comida" data-u="IDR">150k café gopay</button><button type="button" class="chip" data-t="Ingreso" data-a="+1,500" data-c="💰 Salario" data-u="USD">+1500 usd salario bybit</button><button type="button" class="chip" data-t="Deuda" data-a="50" data-c="🤝 Prestado" data-u="USD">deuda presté Juan 50 usd</button></div>
+      <div class="demo-parsed">
+        <div><div class="lbl">Tipo</div><div class="val" id="dType">Gasto</div></div>
+        <div><div class="lbl">Importe</div><div class="val" id="dAmt">12</div></div>
+        <div><div class="lbl">Categoría</div><div class="val" id="dCat">🍔 Comida</div></div>
+        <div><div class="lbl">Moneda</div><div class="val" id="dCur">EUR</div></div>
+      </div>
+    </section>
+      <section>
+        <h2>Todo para tus finanzas diarias y viajes</h2>
+        <div class="grid">
+          <div class="card"><h3>Registro rápido por texto</h3><p>Envía <code>15 eur comida</code> o <code>150k café gopay</code>. El bot detecta importe, moneda, categoría, cuenta y fecha.</p></div>
+          <div class="card"><h3>18 monedas y cripto</h3><p>USD, EUR, USDT, TON, IDR, PLN, RUB, UAH, BYN y más con conversión automática a tu moneda base.</p></div>
+          <div class="card"><h3>Presupuestos compartidos</h3><p>Invita a tu pareja o amigos con enlace de solo lectura o edición y duración configurable.</p></div>
+          <div class="card"><h3>Importa desde 1Money o Excel</h3><p>Trae tu historial en CSV y exporta copias completas cuando quieras.</p><a class="more" href="/es/importar-1money.html">Ver guía →</a></div>
+          <div class="card"><h3>Deudas, split y metas</h3><p>Divide cuentas entre amigos, programa recordatorios y controla tus ahorros.</p></div>
+          <div class="card"><h3>Privacidad cifrada</h3><p>Cada presupuesto se cifra de forma independiente y tienes tu llave <code>DBK-...</code>.</p></div>
+        </div>
+      </section>
+    
+      <section id="faq"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿DranikBank es gratis?</summary><p>Sí. El registro principal, 18 monedas, cuentas, deudas, metas y exportación CSV son gratuitos.</p></details>
+<details><summary>¿Puedo importar datos de 1Money?</summary><p>Sí. En Ajustes de la Mini App entra en Importar y exportar y sube tu archivo CSV de 1Money.</p></details>
+<details><summary>¿Sirve para finanzas en pareja?</summary><p>Sí. Crea un enlace de invitación con permisos de edición o solo lectura.</p></details></div></section>
+    </main>
+    
+    <footer>
+      <div>
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="https://t.me/dranikbank_bot" target="_blank" rel="noopener">@dranikbank_bot</a></li>
+          <li><a href="https://t.me/dranikbank_support_bot" target="_blank" rel="noopener">@dranikbank_support_bot</a></li>
+          <li><a href="/privacy.html">Privacy &amp; Security</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guías</h4>
+        <ul>
+          <li><a href="/import-1money.html">1Money CSV Import (EN)</a></li>
+          <li><a href="/ru/import-1money.html">Перенос из 1Money (RU)</a></li>
+          <li><a href="/es/importar-1money.html">Importar 1Money (ES)</a></li>
+          <li><a href="/shared-budget.html">Shared Budget (EN)</a></li>
+          <li><a href="/ru/shared-budget.html">Общий бюджет (RU)</a></li>
+          <li><a href="/multicurrency-tracker.html">Multi-Currency (EN)</a></li>
+          <li><a href="/ru/multicurrency-tracker.html">18 валют (RU)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Idiomas</h4>
+        <ul>
+          <li><a href="/">🇬🇧 English</a></li>
+          <li><a href="/ru/">🇷🇺 Русский</a></li>
+          <li><a href="/es/">🇪🇸 Español</a></li>
+          <li><a href="/be/">🇧🇾 Беларускі</a></li>
+          <li><a href="/uk/">🇺🇦 Українська</a></li>
+        </ul>
+      </div>
+      <div class="copy-line">
+        <span>DranikBank • Finanzas personales en Telegram</span>
+        <span>Free core • 18 currencies • Encrypted per ledger</span>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('dType').textContent = btn.dataset.t;
+        document.getElementById('dAmt').textContent = btn.dataset.a;
+        document.getElementById('dCat').textContent = btn.dataset.c;
+        document.getElementById('dCur').textContent = btn.dataset.u;
+      });
+    });</script>
+</body>
+</html>
